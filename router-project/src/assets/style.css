@@ -1,0 +1,225 @@
+/* Importação da fonte Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #000000;
+  --color-border: #e0e0e0;
+  --color-hover: #f5f5f5;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: var(--color-bg);
+  border-bottom: 2px solid var(--color-text);
+  margin-bottom: var(--spacing-lg);
+}
+
+nav a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-text);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after,
+nav a.router-link-active::after {
+  width: 100%;
+}
+
+nav a.router-link-active {
+  font-weight: 700;
+}
+
+/* Buttons */
+button {
+  font-family: 'Poppins', sans-serif;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border: 2px solid var(--color-text);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  margin-right: var(--spacing-xs);
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input {
+  font-family: 'Poppins', sans-serif;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 2px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  margin-right: var(--spacing-xs);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--color-text);
+}
+
+/* Lists */
+ul {
+  list-style: none;
+  margin-bottom: var(--spacing-md);
+}
+
+li {
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.3s ease;
+}
+
+li:hover {
+  background-color: var(--color-hover);
+  padding-left: var(--spacing-xs);
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+li a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 400;
+  display: block;
+  padding: var(--spacing-xs);
+}
+
+li a:hover {
+  font-weight: 500;
+}
+
+/* Components */
+.counter,
+.email-checker,
+.user-list {
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-text);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Divider */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: var(--spacing-lg) 0;
+}
+
+/* Loading & Error messages */
+.loading,
+.error {
+  padding: var(--spacing-sm);
+  margin: var(--spacing-sm) 0;
+  font-weight: 500;
+}
+
+.error {
+  color: var(--color-text);
+  background-color: var(--color-hover);
+  border-left: 4px solid var(--color-text);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  #app {
+    padding: var(--spacing-sm);
+  }
+}
